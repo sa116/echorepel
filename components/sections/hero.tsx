@@ -7,15 +7,15 @@ import { HeroSlider } from './hero-slider';
 
 const PREPAID_DISCOUNT_PCT = 5;
 
-function RepairCostTicker() {
+function LiveThreatBadge() {
   return (
-    <div className="inline-flex items-center gap-2 rounded-lg border border-red-900/40 bg-red-950/50 px-3 py-2">
-      <span className="flex h-2 w-2 shrink-0">
-        <span className="absolute inline-flex h-2 w-2 animate-ping rounded-full bg-red-400 opacity-75" />
+    <div className="inline-flex items-center gap-3 rounded-full border border-red-500/20 bg-red-950/40 px-4 py-2">
+      <span className="relative flex h-2 w-2 shrink-0">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
       </span>
-      <span className="text-xs font-semibold text-red-300">
-        Avg rat-damage repair bill: <span className="text-red-200">₹40,000+</span>
+      <span className="text-xs font-bold uppercase tracking-widest text-red-300">
+        Avg repair bill: ₹40,000 — rats, not accidents
       </span>
     </div>
   );
@@ -27,125 +27,111 @@ export function Hero({ product }: { product?: Product }) {
   const prepaidPrice = Math.round(unitPrice * (1 - PREPAID_DISCOUNT_PCT / 100));
 
   return (
-    <section id="protect" className="relative overflow-hidden bg-[#0a0f1e]">
-      {/* Grid overlay */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(13,148,136,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(13,148,136,0.03)_1px,transparent_1px)] bg-[size:40px_40px]" />
-      {/* Glow */}
-      <div className="pointer-events-none absolute left-1/4 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-brand-600/10 blur-3xl" />
+    <section id="protect" className="relative min-h-[92vh] overflow-hidden bg-[#070d16]">
+      {/* Technical grid */}
+      <div className="pointer-events-none absolute inset-0 opacity-[0.04]"
+        style={{ backgroundImage: 'linear-gradient(#14b8a6 1px, transparent 1px), linear-gradient(90deg, #14b8a6 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
+      {/* Radial glow */}
+      <div className="pointer-events-none absolute -top-32 left-1/2 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-brand-700/8 blur-[120px]" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="flex flex-col items-center gap-12 lg:flex-row lg:items-start lg:gap-16">
 
-          {/* LEFT — content */}
-          <div className="w-full lg:w-[52%]">
-            <RepairCostTicker />
+          {/* LEFT */}
+          <div className="w-full lg:w-[54%]">
+            <LiveThreatBadge />
 
-            <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.8rem]">
-              Rats will destroy your car wiring.{' '}
-              <span className="bg-gradient-to-r from-brand-400 to-brand-300 bg-clip-text text-transparent">
-                Echo Repel stops them.
-              </span>
+            <h1 className="mt-6 font-[family-name:var(--font-heading)] text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+              Stop rats from<br />
+              <span className="text-brand-400">destroying your car.</span>
             </h1>
 
-            <p className="mt-4 text-base leading-relaxed text-neutral-400 sm:text-[1.05rem]">
-              Ultrasonic rat repellent that mounts under your bonnet. Three-layer protection: variable ultrasonic waves, LED strobe, and vibration-activated smart cycle. Backed by the only 180-day damage refund in this category.
+            <p className="mt-5 max-w-lg text-[1.05rem] leading-relaxed text-neutral-400">
+              Echo Repel mounts under your bonnet and creates a three-layer deterrent field — variable ultrasonic (8–56kHz), LED strobe, and vibration-activated smart cycle. Install once. Forget it.
             </p>
 
-            {/* Category badges */}
-            <div className="mt-5 flex flex-wrap gap-2">
+            {/* Key specs row */}
+            <div className="mt-6 flex flex-wrap gap-2">
               {[
-                { label: '180-Day Damage Refund', color: 'border-brand-700 bg-brand-900/50 text-brand-300' },
-                { label: '12-Month Warranty', color: 'border-neutral-700 bg-neutral-800/50 text-neutral-300' },
-                { label: '5-Min Install', color: 'border-neutral-700 bg-neutral-800/50 text-neutral-300' },
-                { label: 'Works on All Cars + EVs', color: 'border-neutral-700 bg-neutral-800/50 text-neutral-300' },
-              ].map((b) => (
-                <span key={b.label} className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold ${b.color}`}>
-                  <svg className="h-3 w-3 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clipRule="evenodd" />
-                  </svg>
-                  {b.label}
-                </span>
+                ['180-Day', 'Damage Refund'],
+                ['5-Min', 'Install'],
+                ['12-Month', 'Warranty'],
+                ['All Cars', '+ EVs'],
+              ].map(([top, bottom]) => (
+                <div key={top} className="rounded-lg border border-neutral-700/60 bg-neutral-800/40 px-3.5 py-2.5 text-center">
+                  <div className="text-sm font-black text-white">{top}</div>
+                  <div className="text-[10px] font-medium uppercase tracking-wider text-neutral-500">{bottom}</div>
+                </div>
               ))}
             </div>
 
             {product ? (
-              <div className="mt-6 space-y-4">
-                {/* Price block */}
-                <div className="rounded-xl border border-neutral-700/50 bg-neutral-800/40 p-4">
-                  <div className="flex flex-wrap items-end gap-3">
-                    <span className="text-4xl font-extrabold text-white">
-                      <Price
-                        amount={product.priceRange.maxVariantPrice.amount}
-                        currencyCode={product.priceRange.maxVariantPrice.currencyCode}
-                      />
+              <div className="mt-8 space-y-4">
+                {/* Price */}
+                <div className="flex flex-wrap items-end gap-3">
+                  <span className="text-5xl font-black text-white">
+                    <Price amount={product.priceRange.maxVariantPrice.amount} currencyCode={product.priceRange.maxVariantPrice.currencyCode} />
+                  </span>
+                  {product.compareAtPriceRange?.maxVariantPrice?.amount && (
+                    <span className="mb-1 text-xl text-neutral-600 line-through">
+                      <Price amount={product.compareAtPriceRange.maxVariantPrice.amount} currencyCode={product.compareAtPriceRange.maxVariantPrice.currencyCode} />
                     </span>
-                    {product.compareAtPriceRange?.maxVariantPrice?.amount && (
-                      <span className="text-lg text-neutral-500 line-through">
-                        <Price
-                          amount={product.compareAtPriceRange.maxVariantPrice.amount}
-                          currencyCode={product.compareAtPriceRange.maxVariantPrice.currencyCode}
-                        />
-                      </span>
-                    )}
-                    <span className="rounded bg-red-500 px-2.5 py-1 text-xs font-bold text-white">
-                      36% OFF
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-sm text-brand-400 font-medium">
-                    or ₹{prepaidPrice.toLocaleString('en-IN')} with prepaid — {PREPAID_DISCOUNT_PCT}% instant discount
-                  </p>
+                  )}
+                  <span className="mb-1 rounded bg-red-500 px-2.5 py-1 text-xs font-black text-white tracking-wide">36% OFF</span>
                 </div>
+                <p className="text-sm font-medium text-brand-400">
+                  or ₹{prepaidPrice.toLocaleString('en-IN')} prepaid — {PREPAID_DISCOUNT_PCT}% instant discount
+                </p>
 
-                {/* Variant + CTA */}
+                {/* CTAs */}
                 <Suspense fallback={null}>
                   <VariantSelector options={product.options} variants={product.variants} />
-                  <div id="hero-buy-btn" className="space-y-2">
+                  <div id="hero-buy-btn" className="space-y-2 pt-1">
                     <BuyNowWithCodModal product={product} />
                     <div className="flex items-center gap-3">
-                      <div className="h-px flex-1 bg-neutral-700" />
-                      <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-500">or save more</span>
-                      <div className="h-px flex-1 bg-neutral-700" />
+                      <div className="h-px flex-1 bg-neutral-800" />
+                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-600">or pay online · save 5%</span>
+                      <div className="h-px flex-1 bg-neutral-800" />
                     </div>
                     <BuyNowWithCodModal product={product} prepaidOnly />
                   </div>
                 </Suspense>
 
-                {/* Trust strip */}
-                <div className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-neutral-700/50">
-                  {[
-                    { icon: '🔒', label: '180-Day Refund' },
-                    { icon: '🚚', label: 'Free Shipping' },
-                    { icon: '💳', label: 'COD Available' },
-                  ].map((b) => (
-                    <div key={b.label} className="flex flex-col items-center gap-1 bg-neutral-800/40 px-2 py-3 text-center">
-                      <span className="text-base">{b.icon}</span>
-                      <span className="text-[10px] font-semibold leading-tight text-neutral-400">{b.label}</span>
-                    </div>
+                {/* Trust row */}
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-neutral-500">
+                  {['🔒 Secure checkout', '🚚 Free shipping on prepaid', '✓ Founder-backed refund'].map((t) => (
+                    <span key={t}>{t}</span>
                   ))}
                 </div>
               </div>
             ) : (
-              <div className="mt-6 space-y-3">
-                <div className="inline-block rounded-lg bg-brand-600 px-8 py-3 text-base font-bold text-white">
+              <div className="mt-8">
+                <div className="inline-block rounded-xl bg-brand-600 px-8 py-4 text-base font-black text-white tracking-wide">
                   Coming Soon
                 </div>
-                <p className="text-sm text-neutral-500">Connect your Shopify store to enable purchasing.</p>
               </div>
             )}
           </div>
 
           {/* RIGHT — product image */}
-          <div className="w-full lg:w-[48%]">
-            <div className="relative overflow-hidden rounded-2xl border border-neutral-700/40 bg-neutral-800/30">
-              <HeroSlider images={images} />
-              {/* Refund badge overlay */}
-              <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-brand-700/50 bg-brand-900/80 p-3 backdrop-blur-sm">
-                <p className="text-center text-xs font-bold text-brand-300">
-                  If rats damage your wiring within 180 days, we refund ₹2,899.
-                </p>
-                <p className="mt-0.5 text-center text-[10px] text-brand-400">
-                  Only damage refund in this category. No fine print.
-                </p>
+          <div className="w-full lg:w-[46%]">
+            <div className="relative">
+              <div className="overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/50">
+                <HeroSlider images={images} />
+              </div>
+              {/* Floating refund badge */}
+              <div className="absolute -bottom-4 left-4 right-4 rounded-xl border border-brand-800/60 bg-brand-950/90 p-4 shadow-2xl backdrop-blur-sm sm:left-6 sm:right-6">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-700/40">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-brand-400">
+                      <path fillRule="evenodd" d="M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-white">180-Day Rat Damage Refund</p>
+                    <p className="text-[11px] text-brand-400">If rats damage your wiring — full ₹2,899 refunded. No fine print.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

@@ -8,7 +8,7 @@ export default async function Footer() {
   const copyrightName = COMPANY_NAME || SITE_NAME || 'Echo Repel';
 
   return (
-    <footer className="border-t border-neutral-800 bg-[#0a0f1e] pb-20 md:pb-0">
+    <footer className="border-t border-white/5 bg-[#070d16] pb-20 md:pb-0">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
